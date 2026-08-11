@@ -1,0 +1,400 @@
+```html
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Human Quiz 🧠</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #111827, #1e293b);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 650px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    backdrop-filter: blur(15px);
+    border-radius: 25px;
+    padding: 30px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.4);
+}
+
+h1 {
+    text-align: center;
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #cbd5e1;
+    margin-bottom: 30px;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 12px;
+    background: #334155;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:hover {
+    transform: scale(1.02);
+    background: #475569;
+}
+
+.start {
+    background: #2563eb;
+}
+
+.start:hover {
+    background: #1d4ed8;
+}
+
+.hidden {
+    display: none;
+}
+
+.progress {
+    height: 8px;
+    background: #334155;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #38bdf8;
+    transition: .3s;
+}
+
+.question-number {
+    color: #94a3b8;
+    margin-bottom: 10px;
+}
+
+.question {
+    font-size: 25px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.answer.correct {
+    background: #15803d;
+}
+
+.answer.wrong {
+    background: #b91c1c;
+}
+
+#result {
+    text-align: center;
+}
+
+.score {
+    font-size: 45px;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+.troll {
+    margin-top: 25px;
+    padding: 25px;
+    border-radius: 18px;
+    background: rgba(0,0,0,.35);
+    animation: shake .5s infinite alternate;
+}
+
+.troll h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.price {
+    font-size: 26px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.small {
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+@keyframes shake {
+    from { transform: rotate(-1deg); }
+    to { transform: rotate(1deg); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- MENU -->
+    <div id="startScreen">
+        <h1>🧠 Human Quiz</h1>
+
+        <p class="subtitle">
+            Bạn hiểu cơ thể con người đến đâu?
+            <br>
+            Càng làm càng khó... 😈
+        </p>
+
+        <button class="start" onclick="startQuiz()">
+            BẮT ĐẦU QUIZ 🚀
+        </button>
+    </div>
+
+
+    <!-- QUIZ -->
+    <div id="quizScreen" class="hidden">
+
+        <div class="progress">
+            <div id="progressBar" class="progress-bar"></div>
+        </div>
+
+        <div id="questionNumber" class="question-number"></div>
+
+        <div id="question" class="question"></div>
+
+        <div id="answers"></div>
+
+    </div>
+
+
+    <!-- RESULT -->
+    <div id="result" class="hidden">
+
+        <h1>🎉 HOÀN THÀNH!</h1>
+
+        <p>Bạn đã vượt qua toàn bộ bài kiểm tra.</p>
+
+        <div id="score" class="score"></div>
+
+        <div class="troll">
+
+            <h2>💀 PHẦN THƯỞNG ĐẶC BIỆT</h2>
+
+            <p>
+                Sau khi kiểm tra toàn bộ kiến thức...
+            </p>
+
+            <div class="price">
+                🥩 THỊT NGƯỜI: 1 TRIỆU / 1 KG :)))
+            </div>
+
+            <p class="small">
+                Đùa thôi bro 💀 Đây chỉ là màn troll!
+            </p>
+
+        </div>
+
+        <button onclick="restartQuiz()">
+            🔄 CHƠI LẠI
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+const questions = [
+
+    {
+        question: "Bộ phận nào giúp con người nhìn thấy?",
+        answers: ["Tai", "Mắt", "Mũi", "Tim"],
+        correct: 1
+    },
+
+    {
+        question: "Cơ quan nào bơm máu đi khắp cơ thể?",
+        answers: ["Phổi", "Gan", "Tim", "Dạ dày"],
+        correct: 2
+    },
+
+    {
+        question: "Con người thường có bao nhiêu lá phổi?",
+        answers: ["1", "2", "3", "4"],
+        correct: 1
+    },
+
+    {
+        question: "Cơ quan nào chịu trách nhiệm chính trong việc trao đổi khí?",
+        answers: ["Phổi", "Thận", "Gan", "Ruột"],
+        correct: 0
+    },
+
+    {
+        question: "Bộ phận nào giúp cơ thể giữ thăng bằng và phối hợp vận động?",
+        answers: ["Tiểu não", "Dạ dày", "Tim", "Tuyến giáp"],
+        correct: 0
+    },
+
+    {
+        question: "Cơ quan nào lọc máu và tạo nước tiểu?",
+        answers: ["Phổi", "Thận", "Tim", "Ruột"],
+        correct: 1
+    },
+
+    {
+        question: "Cơ quan lớn nhất của cơ thể người là gì?",
+        answers: ["Gan", "Não", "Da", "Phổi"],
+        correct: 2
+    },
+
+    {
+        question: "Bộ phận nào kiểm soát phần lớn hoạt động của hệ thần kinh?",
+        answers: ["Não", "Tim", "Dạ dày", "Thận"],
+        correct: 0
+    },
+
+    {
+        question: "Hệ cơ quan nào chịu trách nhiệm tiêu hóa thức ăn?",
+        answers: ["Hệ tiêu hóa", "Hệ hô hấp", "Hệ thần kinh", "Hệ tuần hoàn"],
+        correct: 0
+    },
+
+    {
+        question: "Bạn nghĩ mình đã sẵn sàng cho câu cuối chưa? 😈",
+        answers: ["Có 😎", "Chắc chắn!", "Không...", "Tôi bắt đầu nghi ngờ rồi 💀"],
+        correct: 0
+    }
+
+];
+
+let currentQuestion = 0;
+let score = 0;
+
+function startQuiz() {
+
+    currentQuestion = 0;
+    score = 0;
+
+    document.getElementById("startScreen").classList.add("hidden");
+    document.getElementById("result").classList.add("hidden");
+    document.getElementById("quizScreen").classList.remove("hidden");
+
+    showQuestion();
+}
+
+function showQuestion() {
+
+    const q = questions[currentQuestion];
+
+    document.getElementById("questionNumber").textContent =
+        `Câu ${currentQuestion + 1} / ${questions.length}`;
+
+    document.getElementById("question").textContent = q.question;
+
+    document.getElementById("progressBar").style.width =
+        ((currentQuestion) / questions.length) * 100 + "%";
+
+    const answersDiv = document.getElementById("answers");
+
+    answersDiv.innerHTML = "";
+
+    q.answers.forEach((answer, index) => {
+
+        const button = document.createElement("button");
+
+        button.className = "answer";
+        button.textContent = answer;
+
+        button.onclick = () => selectAnswer(index, button);
+
+        answersDiv.appendChild(button);
+
+    });
+}
+
+function selectAnswer(index, button) {
+
+    const q = questions[currentQuestion];
+
+    const buttons = document.querySelectorAll(".answer");
+
+    buttons.forEach(btn => btn.disabled = true);
+
+    if(index === q.correct) {
+
+        score++;
+
+        button.classList.add("correct");
+
+    } else {
+
+        button.classList.add("wrong");
+
+        buttons[q.correct].classList.add("correct");
+
+    }
+
+    setTimeout(() => {
+
+        currentQuestion++;
+
+        if(currentQuestion < questions.length) {
+
+            showQuestion();
+
+        } else {
+
+            showResult();
+
+        }
+
+    }, 700);
+}
+
+function showResult() {
+
+    document.getElementById("quizScreen").classList.add("hidden");
+
+    document.getElementById("result").classList.remove("hidden");
+
+    document.getElementById("score").textContent =
+        `${score} / ${questions.length} điểm`;
+
+}
+
+function restartQuiz() {
+
+    document.getElementById("result").classList.add("hidden");
+
+    document.getElementById("startScreen").classList.remove("hidden");
+
+}
+
+</script>
+
+</body>
+</html>
+```
